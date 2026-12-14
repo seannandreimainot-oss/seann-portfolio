@@ -1,68 +1,104 @@
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)'),ease='cubic-bezier(.22,.8,.26,1)';
 function entrance(element,distance=14){if(reducedMotion.matches)return;element.getAnimations().forEach(a=>a.cancel());element.animate([{opacity:0,transform:`translateY(${distance}px)`},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:ease});}
-// Portfolio entries: category, YouTube video ID, title, and whether it is a Short.
+// Portfolio entries: category, file slug (thumbnail in assets/thumbs), Google Drive file ID, title, length in seconds.
+// All videos are vertical 9:16 ads. Drive files must be shared as "Anyone with the link can view".
 const collections={
- ugc:{label:'AI UGC',style:0,description:'Creator-style video ads with a focus on relatable delivery and clear product messaging.'},
- music:{label:'AI MUSIC',style:1,description:'AI music and visuals brought together through sound and storytelling.'},
- pixar:{label:'PIXAR 3D',style:2,description:'Pixar-inspired 3D animation with expressive characters and visual storytelling.'},
- clay:{label:'CLAYMATION',style:3,description:'Clay-style animation with tactile visuals and playful movement.'},
- avatar:{label:'AI AVATAR',style:4,description:'AI avatar videos for product stories and brand communication.'},
- film:{label:'SHORT FILM ADS',style:5,description:'A narrative ad concept told through a short film.'}
+ ugc:{label:'AI UGC',style:0,description:'Creator-style AI UGC ads with relatable delivery, real-feeling B-roll, and clear product messaging.'},
+ animated:{label:'ANIMATED ADS',style:1,description:'3D-animated story ads with consistent characters, voiceover, and captions built around the offer.'},
+ song:{label:'AI SONG ADS',style:2,description:'AI music ads: an original song, beat-matched visuals, and karaoke captions that make the message stick.'},
+ film:{label:'SHORT FILM ADS',style:3,description:'Cinematic short-film ads with dialogue, drama, and a story arc that leads to the product.'},
+ mixed:{label:'MIXED MEDIA',style:4,description:'Mixed-media ads that combine AI animation, UGC, and realistic B-roll in one edit.'},
+ vsl:{label:'VSL',style:5,description:'Video sales letters: longer persuasive ads that walk the viewer from problem to offer.'}
 };
 const projectEntries=[
- ['ugc','gT7z7-lv0aI','BACKED UP KIDNEY',true],
- ['ugc','0tCDd1nvirQ','GPL1',true],
- ['ugc','CqwSUPbRGPA','UGC SAMPLE EDIT #2',true],
- ['ugc','mr0Qm90ae9k','UGC SAMPLE EDIT #3',true],
- ['ugc','eqrnIkmQiq8','UGC SAMPLE EDIT 1',true],
- ['music','ryezsRWBeyE','MANNA HONNEY 10 MINS AI MUSIC',false],
- ['music','YsWOVcI8QAY','MY WIFE CHEATED ME',false],
- ['music','Y9lKnJ3lWtQ','EVERWELNESS BLACK',true],
- ['pixar','DtSyOSfgnzI','GYM COACH WORKOUT',true],
- ['pixar','W5gPLdL0H-U','DUX DREAM ENERGY',true],
- ['pixar','qFIv8guC3og','BOSTIK',true],
- ['pixar','ya4n4uusRKg','COLLAGEN',true],
- ['avatar','hDTgNPQ0f_k','DOG TEETH PRODUCT',true],
- ['avatar','hCd4Rt9PAP8','BLUEBIRD',true],
- ['avatar','TB-oLnZ9Ys8','TEA',true],
- ['avatar','96oG0tcf51A','FILLET TREATS',true],
- ['avatar','8KI5LRuIeNQ','LIVER TREATS',true],
- ['film','NWGV_omnVNk','COFFIN',false],
- ['film','JTwSd64o74s','SOBER',false],
- ['film','jym6G9aozyI','REVENGE',false],
- ['clay','fAH0DcauyVI','BOSTIK VULCASEAL',true]
+ ["ugc","pawbright-batch-621-aiugc","1AMlvL9ZgctPg94DUTBboP1sFBGl1qF_8","POLICE DOG SECRET",152],
+ ["ugc","pawbright-batch-607-aiugc","1hn0NW77tN3uv_PMF36H82tihCVLlP3DZ","PINEAPPLE PIZZA",133],
+ ["ugc","pawbright-batch-519-aiugc","1641iX72lHBnHty2Fj3jdzoZoApIIqtds","MY BABY",137],
+ ["ugc","pawbright-batch-508-aiugc","1wvJ0ifX1P9EAeLTiibh5DvqvocuQVtGx","OUR LAST VIDEO",185],
+ ["ugc","pawbright-batch-479-aiugc","1tGxo5HRwrBHI64HCUxJEnMSj2xNS3EL9","GRANDMA'S DISCOVERY",160],
+ ["ugc","pawbright-batch-450-aiugc","1zvmYz0lMWugqlQ3mGn65wzML7WP4T961","THE PINEAPPLE FARMER",120],
+ ["ugc","pawbright-batch-384-aiugc","1LajtuNpn51yacLl433i5gNeuDP-3mv9h","THE BAD BREATH CLUE",103],
+ ["ugc","pawbright-batch-370-aiugc","1NnXTLWbLGhUx2uxtvHLpv1aQp_52PACX","A GROOMER'S WARNING",114],
+ ["ugc","pawbright-batch-350-aiugc","1jNVJLij1ZrNYdPR-n0RT4De8rcxRvubA","THE COSTA RICA FARMER",124],
+ ["ugc","pawbright-batch-233-aiugc","1sfqJqUDYPgck65kUZIje7WOT71dMD8fS","THE SHEDDING WARNING",120],
+ ["ugc","pawbright-batch-155-aiugc","1YdyYm5lcUT91B95lu6rOUZjxbZvRphPs","NOT JUST OLD AGE",147],
+ ["ugc","pawbright-batch-139-aiugc","17rB9qUBJUgJYcjG2CByO7SElXkxIQx1I","WHY DOGS DIE YOUNG",162],
+ ["ugc","rovina-ugc","1eWtdAkAw84oVcwWGbXk-6LxiV5NXKYIM","BACKED-UP KIDNEYS",180],
+ ["animated","pawbright-batch-1000-animated","13vr3IXOOR4sP0HI4kAAbPWqHmovABrXZ","NO APPETITE",122],
+ ["animated","pawbright-batch-983-animated","1TdQkjT2hlGpRidVgUw4C_c0WNOalsff6","IT'S PARASITES",119],
+ ["animated","pawbright-batch-965-animated","1gikDtbfQ1ONuykHUBy8IKVfQNc2OfoGf","THE PINEAPPLE CURE",113],
+ ["animated","pawbright-batch-889-animated","1In-e1xtN-ZuwlBEl00_FJrorUrfXONu-","INSIDE OUT",71],
+ ["animated","pawbright-batch-873-animated","182inONz760ylRAY85vAwIVNVeXdOZCCB","EATEN ALIVE",174],
+ ["animated","pawbright-batch-806-animated","1TLFA4rADJ7JvkeSxM-Q1pkeV3hHrLBuk","THE SILENT THIEF",183],
+ ["animated","pawbright-batch-747-animatedad","12lYc64uAV32OD8LnifAkryjwkbbvct_O","THE SCRATCHING DOG",228],
+ ["animated","pawbright-batch-518-animated","1NqFbJK5aAngpZI54ckdA816JYBnIU53z","RUNNING ON EMPTY",112],
+ ["animated","pawbright-batch-208-animated","13U9iREcBnF3Se2pBSDYMmFhkG7CY-ZCa","WORMS KEEP COMING BACK",126],
+ ["animated","pawbright-batch-164-animated","1ts5Dib3MGDCc1WyD5wqLo0gAb3YNBQPf","THE FARMYARD FIX",220],
+ ["animated","rovina-animated","1-ItoFfCcHxBudHJQJszjbNt98Kz6K1HN","THE MORNING FOAM",141],
+ ["song","pawbright-batch-988-song","18bsrztFY4TJ58tQ5lmuXSJaR1AgI0M4C","SICK DAWG",218],
+ ["song","pawbright-batch-824-song","1A-SYVBjechP0PJczpd0IEK7uWV3IKTm3","PAW-LICKING BLUES",127],
+ ["song","pawbright-batch-737-song","1C9yRhjtmqBb-t869QNDJpjIsbmiqd09u","BEST IN SHOW",217],
+ ["song","pawbright-batch-544-song","1DfJy6_riQQ9BQVvWkhlqXyH3r9m1qG0C","I DIDN'T KNOW",276],
+ ["song","pawbright-batch-476-song","1FDwi2ZB88z0aIhZHxEkeSjz-SFW25qi-","PAMPERED PUP",206],
+ ["song","pawbright-batch-294-song","13P5sFp9xVVReQU_oB3aMbHFv-z9lCxW7","GIRLS' TRIP",231],
+ ["song","pawbright-batch-283-song","1VKKfRZTuobLxnL2itB6OYVMSCT7P2XHM","HIS 8TH BIRTHDAY",226],
+ ["song","pawbright-batch-258-song","1CaxH2_bahSkDgZ9KfA-rhS-Hl_0l2gKm","GONE TOO SOON",195],
+ ["song","pawbright-batch-202-song","1FyhpzwALO5Qnx7loGzwGMn8hiD6Nc3Xo","FAMILY LOVE SONG",202],
+ ["song","pawbright-batch-143-animated","1mVxBBrNs_HJfhKG0iNB5BdGJbBRblEui","THE LAST VET VISIT",219],
+ ["song","rovina-hook5","1wG1_tOSN_FfASvd9IGrqC3o03J5Ehuf5","CAME HOME EARLY",455],
+ ["film","pawbright-batch-809-cinema","1VcpRiGaKpywa3FzSEgsuadSY1X1AXsml","EARL AND ROCKY",620],
+ ["film","pawbright-batch-744-cinema","1AFH8nM2wYk-Sf4_chynUqoTnunUSRxqi","HE DIDN'T MAKE A SOUND",827],
+ ["film","pawbright-batch-568-cinema","1GnJsTv3VkJQK1uFP-ieh3MUIS7B5iGZa","DUKE'S COMEBACK",618],
+ ["film","pawbright-batch-410-cinema","1IydAvJf1VNRgmUHysWCl_OaG9QX8AOJW","KIDNAPPED",371],
+ ["film","rovina-ja467","1I9Lyqjz6TILxc4wBHhReVM2Nk_eCs_yi","BEHIND THE SUNGLASSES",431],
+ ["film","rovina-ja468","1C4egaSA6V7ziSSVQSQnRm6t6voSoHtfn","THE $2,000 OFFER",478],
+ ["film","rovina-cinema","1Fs53FwcCiDW7WnkQt96MRIC1x0THf-30","DOUBLED OVER",322],
+ ["mixed","pawbright-batch-826-mixed","1LGpJ56jMf9ZQr-ITUO-K6CY-_VCmfgfU","PITBULL X-RAY",124],
+ ["mixed","pawbright-batch-962-mixed","1EA8B9S22K3663g5GC_Y56WB34cjWsFFh","UNDER THE SKIN",135],
+ ["mixed","pawbright-batch-921-mixed","1HCA4Y71-YkheAm7FASViS32aXxYfpGLZ","STREET RESCUE",252],
+ ["mixed","pawbright-batch-385-mix","1yOFyYaG84ybxqTotXrJFlGJs-Fo-c0xo","THE WORST DAY",103],
+ ["mixed","pawbright-batch-369-mix","14IH9wz9Hai2glm7hUjdFd-IzeRou3DVB","INSIDE THE GUT",117],
+ ["mixed","pawbright-batch-149-mix","1ieJGhFh3BjDtHILABe3JeTzV477h-yoP","THE VET'S HONEST TAKE",96],
+ ["mixed","pawbright-batch-148-mix","11kwhlGmMyATyiaG0cLBKrTl0aHA5FqGv","THE RABBI'S REMEDY",168],
+ ["vsl","pawbright-batch-211-vsl","1wTg_wGwV8RXOYfY-CCdQz3EcCgPwXnfG","WHAT DEWORMERS MISS",142],
+ ["vsl","pawbright-batch-136-vsl","1kESFBG-QCR1R4anw3MvvHcPAw3J2DQhL","THE 9-YEAR-OLD DOG",217],
+ ["vsl","pawbright-batch-133-vsl","1Z_iiSc0Nq8IF8pSTOjY2BebpUTOAu_0Z","THE 70-POUND PITBULL",226]
 ];
-const projects=projectEntries.map(([category,youtubeId,title,isShort])=>({...collections[category],category,youtubeId,title,short:title,isShort,sub:`${collections[category].label} · Portfolio video`,format:isShort?'9:16 · YOUTUBE SHORT':'16:9 · VIDEO',thumbnail:`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`,youtubeUrl:`https://www.youtube.com/${isShort?'shorts/':'watch?v='}${youtubeId}`}));
+const projects=projectEntries.filter(([, , driveId])=>driveId).map(([category,slug,driveId,title,seconds])=>({...collections[category],category,driveId,title,short:title,isShort:true,format:`9:16 · ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`,thumbnail:`assets/thumbs/${slug}.jpg`,driveUrl:`https://drive.google.com/file/d/${driveId}/view`}));
+document.querySelector('#stat-ads').textContent=projects.length;document.querySelector('#stat-formats').textContent=new Set(projects.map(p=>p.category)).size;
 let activeFilter='ugc',current=0,displayedFilter=null,cards=[],pointerStart=null,swiped=false;
 const filtered=()=>projects.filter(p=>p.category===activeFilter),stage=document.querySelector('#cards'),dialog=document.querySelector('#project-dialog'),closeDialog=()=>window.motionCloseDialog?motionCloseDialog(dialog):dialog.close();
-function clearProjectMedia(){dialog.querySelector('video')?.pause();dialog.querySelectorAll('video,.youtube-player').forEach(media=>media.remove());}
+function clearProjectMedia(){dialog.querySelector('video')?.pause();dialog.querySelectorAll('video,.video-player').forEach(media=>media.remove());}
 function openProject(){
   const p=filtered()[current];if(!p)return;
   document.querySelector('#dialog-title').textContent=p.title;
   document.querySelector('#dialog-description').textContent=p.description;
   clearProjectMedia();
   dialog.dataset.orientation=p.isShort?'portrait':'landscape';
-  const sourceLink=document.querySelector('#youtube-link');
-  sourceLink.hidden=!p.youtubeId;
-  if(p.youtubeId){
-    sourceLink.href=p.youtubeUrl;
+  const sourceLink=document.querySelector('#video-link');
+  sourceLink.hidden=!p.driveId;
+  if(p.driveId){
+    sourceLink.href=p.driveUrl;
     const frame=document.createElement('iframe'),player=document.createElement('div');
-    player.className=`youtube-player ${p.isShort?'portrait':'landscape'}`;
-    frame.src=`https://www.youtube-nocookie.com/embed/${p.youtubeId}?playsinline=1&rel=0`;
+    player.className=`video-player ${p.isShort?'portrait':'landscape'}`;
+    frame.src=`https://drive.google.com/file/d/${p.driveId}/preview`;
     frame.title=`Play ${p.title}`;
-    frame.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
     frame.allowFullscreen=true;
     frame.referrerPolicy='strict-origin-when-cross-origin';
     player.append(frame);
     document.querySelector('#dialog-description').before(player);
+    // Drive's player adds side bars when embedded small: render it at 540x960 and scale it to the frame.
+    player.fit=()=>{if(player.clientWidth)player.style.setProperty('--player-scale',player.clientWidth/(p.isShort?540:960));};
+    new ResizeObserver(player.fit).observe(player);
   }else if(p.video){
     const video=document.createElement('video');video.src=p.video;video.controls=true;video.playsInline=true;video.preload='metadata';video.className='project-video';document.querySelector('#dialog-description').before(video);
   }
-  dialog.showModal();if(window.motionOpenDialog)motionOpenDialog(dialog);else entrance(dialog,20);
+  dialog.showModal();dialog.querySelector('.video-player')?.fit();if(window.motionOpenDialog)motionOpenDialog(dialog);else entrance(dialog,20);
 }
-function buildCards(list){stage.replaceChildren();cards=list.map((p,index)=>{const b=document.createElement('button');b.className=`project-card style-${p.style}${p.isShort?'':' wide-card'}`;b.setAttribute('aria-label',`Select ${p.title}`);for(const[cls,text]of [['card-no',`PROJECT ${String(index+1).padStart(2,'0')}`],['card-circle','▶'],['card-title',p.short],['card-type','WATCH VIDEO']]){const span=document.createElement('span');span.className=cls;span.textContent=text;if(cls==='card-circle')span.setAttribute('aria-hidden','true');b.append(span);}if(p.thumbnail){const image=document.createElement('img');image.className='craft-thumbnail';image.src=p.thumbnail;image.alt='';image.loading=index===0?'eager':'lazy';image.decoding='async';image.addEventListener('error',()=>image.remove(),{once:true});b.prepend(image);}b.addEventListener('click',event=>{if(swiped&&event.detail>0){swiped=false;return;}if(index===current)openProject();else{current=index;render();}});stage.append(b);return b;});}
+function buildCards(list){stage.replaceChildren();cards=list.map((p,index)=>{const b=document.createElement('button');b.className=`project-card style-${p.style}${p.isShort?'':' wide-card'}`;b.setAttribute('aria-label',`Select ${p.title}`);for(const[cls,text]of [['card-no',p.format.split('· ')[1]||''],['card-circle','▶'],['card-title',p.short]]){const span=document.createElement('span');span.className=cls;span.textContent=text;if(cls==='card-circle')span.setAttribute('aria-hidden','true');b.append(span);}if(p.thumbnail){const image=document.createElement('img');image.className='craft-thumbnail';image.src=p.thumbnail;image.alt='';image.loading=index===0?'eager':'lazy';image.decoding='async';image.addEventListener('error',()=>image.remove(),{once:true});b.prepend(image);}b.addEventListener('click',event=>{if(swiped&&event.detail>0){swiped=false;return;}if(index===current)openProject();else{current=index;render();}});stage.append(b);return b;});}
 function carouselSlot(index,selected,count){if(count<=2)return index-selected;let slot=(index-selected+count)%count;return slot>count/2?slot-count:slot;}
-function render(animate=true){const list=filtered(),p=list[current],changed=displayedFilter!==activeFilter;stage.dataset.count=list.length;document.querySelector('.gallery-bottom').hidden=list.length<=1;stage.setAttribute('aria-label',list.length===1?'Open the craft to view project details':'Swipe or use arrow keys to browse crafts');if(changed){buildCards(list);displayedFilter=activeFilter;}document.querySelector('.project-detail').hidden=!list.length;if(!list.length){const message=document.createElement('p');message.className='gallery-empty';message.textContent='Crafts coming soon.';stage.replaceChildren(message);return;}cards.forEach((card,index)=>{const slot=carouselSlot(index,current,list.length);const old=Number(card.dataset.slot??slot),teleport=Math.abs(slot-old)>2;if(teleport)card.classList.add('teleport');card.dataset.slot=slot;card.style.setProperty('--slot',slot);card.style.setProperty('--scale',slot===0?1:Math.abs(slot)===1?.82:.66);card.style.setProperty('--shade',slot===0?0:Math.abs(slot)===1?.25:.5);card.style.zIndex=10-Math.abs(slot);card.classList.toggle('current',slot===0);card.classList.toggle('side',slot!==0);card.tabIndex=slot===0?0:-1;card.setAttribute('aria-hidden',String(Math.abs(slot)>2));card.setAttribute('aria-current',String(slot===0));if(teleport){card.getBoundingClientRect();card.classList.remove('teleport');}});document.querySelector('#gallery-count').textContent=`${String(current+1).padStart(2,'0')} / ${String(list.length).padStart(2,'0')}`;for(const[id,value]of Object.entries({'project-category':p.label,'project-title':p.title,'project-sub':p.sub,'project-description':p.description,'project-format':p.format}))document.getElementById(id).textContent=value;if(animate){entrance(document.querySelector('.project-detail'),8);if(changed)entrance(stage,16);}}
+function render(animate=true){const list=filtered(),p=list[current],changed=displayedFilter!==activeFilter;stage.dataset.count=list.length;document.querySelector('.gallery-bottom').hidden=list.length<=1;stage.setAttribute('aria-label',list.length===1?'Open the craft to view project details':'Swipe or use arrow keys to browse crafts');if(changed){buildCards(list);displayedFilter=activeFilter;}if(!list.length){const message=document.createElement('p');message.className='gallery-empty';message.textContent='Crafts coming soon.';stage.replaceChildren(message);return;}cards.forEach((card,index)=>{const slot=carouselSlot(index,current,list.length);const old=Number(card.dataset.slot??slot),teleport=Math.abs(slot-old)>2;if(teleport)card.classList.add('teleport');card.dataset.slot=slot;card.style.setProperty('--slot',slot);card.style.setProperty('--scale',slot===0?1:Math.abs(slot)===1?.82:.66);card.style.setProperty('--shade',slot===0?0:Math.abs(slot)===1?.25:.5);card.style.zIndex=10-Math.abs(slot);card.classList.toggle('current',slot===0);card.classList.toggle('side',slot!==0);card.tabIndex=slot===0?0:-1;card.setAttribute('aria-hidden',String(Math.abs(slot)>2));card.setAttribute('aria-current',String(slot===0));if(teleport){card.getBoundingClientRect();card.classList.remove('teleport');}});document.querySelector('#gallery-count').textContent=`${String(current+1).padStart(2,'0')} / ${String(list.length).padStart(2,'0')}`;if(animate&&changed)entrance(stage,16);}
 function move(direction){if(filtered().length<=1)return;current=(current+direction+filtered().length)%filtered().length;render();}
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{if(activeFilter===button.dataset.filter)return;activeFilter=button.dataset.filter;current=0;document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});render();}));
 document.querySelector('#prev').addEventListener('click',()=>move(-1));document.querySelector('#next').addEventListener('click',()=>move(1));
@@ -80,7 +116,7 @@ const stepButtons=document.querySelector('.steps');stepButtons.replaceChildren(.
 let activeStep=0;
 function showStep(index,focus=false,animate=true){activeStep=index;const s=steps[index];stepButtons.style.setProperty('--active-step',index);document.querySelectorAll('[data-step]').forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;if(focus&&i===index)b.focus({preventScroll:true});});document.querySelector('#step-panel').setAttribute('aria-labelledby',`step-${index}`);for(const[id,value]of Object.entries({'step-number':String(index+1).padStart(2,'0'),'step-label':s.label,'step-title':s.title,'step-description':s.description,'board-number':`${String(index+1).padStart(2,'0')} / 06`,'board-title':s.board}))document.getElementById(id).textContent=value;document.querySelector('#board-list').replaceChildren(...s.items.map(item=>{const li=document.createElement('li');li.textContent=item;return li;}));if(animate){entrance(document.querySelector('#step-panel>div'),12);entrance(document.querySelector('.process-board'),20);}}
 document.querySelectorAll('[data-step]').forEach(b=>{b.addEventListener('click',()=>{if(activeStep!==Number(b.dataset.step))showStep(Number(b.dataset.step));});b.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const i=Number(b.dataset.step);let next;if(e.key==='ArrowRight')next=(i+1)%steps.length;if(e.key==='ArrowLeft')next=(i+steps.length-1)%steps.length;if(e.key==='Home')next=0;if(e.key==='End')next=steps.length-1;if(next!==undefined){e.preventDefault();showStep(next,true);}});});
-document.querySelector('#view-project').addEventListener('click',openProject);document.querySelectorAll('.dialog-close,.dialog-done').forEach(b=>b.addEventListener('click',()=>closeDialog()));dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});document.querySelector('#year').textContent=new Date().getFullYear();
+document.querySelectorAll('.dialog-close,.dialog-done').forEach(b=>b.addEventListener('click',()=>closeDialog()));dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});document.querySelector('#year').textContent=new Date().getFullYear();
 const themeToggle=document.querySelector('#theme-toggle');function updateThemeControl(){const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-pressed',String(dark));document.querySelector('#theme-icon').textContent=dark?'☀':'☾';document.querySelector('#theme-label').textContent=dark?'Light mode':'Dark mode';themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}
 themeToggle.addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';const apply=()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem('portfolio-theme',theme);}catch{}updateThemeControl();};if(window.motionTheme)motionTheme(apply,themeToggle);else apply();});updateThemeControl();render(false);showStep(0,false,false);
 // Display each supplied logo through its own viewport, omitting the two unwanted icons.

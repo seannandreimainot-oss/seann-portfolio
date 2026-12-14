@@ -1,6 +1,6 @@
 # Seann Andrei Mainot — Portfolio
 
-A responsive static portfolio for an AI Video Specialist, with light/dark mode, video categories, a YouTube video player, creative process, tools, and contact links.
+A responsive static portfolio for an AI Video Specialist, with light/dark mode, video categories, a Google Drive video player, creative process, tools, and contact links.
 
 ## Upload to GitHub
 
@@ -24,6 +24,7 @@ assets/
   seann-camera-portrait.jpg
   tools-stack.png
   google-flow-logo.png
+  thumbs/
 ```
 
 ## Publish with GitHub Pages
@@ -37,9 +38,9 @@ No installation or build command is required. All website asset paths are relati
 ## Edit the portfolio
 
 - `index.html`: name, introductory text, portrait reference, and contact details.
-- `script.js`: YouTube videos in `projectEntries`, categories, process content, and tools.
+- `script.js`: videos in `projectEntries` (category, thumbnail slug, Google Drive file ID, title, length), categories, process content, and tools.
 - `styles.css`: colors, layout, responsive sizing, and animation.
 - `motion.css` / `motion.js`: click ripples and bursts, cursor follower, magnetic buttons, scroll reveals, tilt, theme wipe, and the sticky header. Delete both files (and their two tags in `index.html`) to turn the motion layer off.
-- `assets/`: portrait and tool images.
+- `assets/`: portrait and tool images; `assets/thumbs/` holds one JPG thumbnail per video, named by its slug.
 
-Videos are embedded from YouTube; no video files need to be uploaded. YouTube players and thumbnails, and Google Fonts, require an internet connection.
+Videos play from Google Drive, so no video files go in this repository. Each Drive file (or its folder) must be shared as **Anyone with the link can view**; the file ID is the part of its link between `/d/` and `/view`. The Drive player and Google Fonts require an internet connection.
