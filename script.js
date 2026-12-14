@@ -16,7 +16,7 @@ const projectEntries=[
  ["ugc","pawbright-batch-519-aiugc","1641iX72lHBnHty2Fj3jdzoZoApIIqtds","MY BABY",137],
  ["ugc","pawbright-batch-508-aiugc","1wvJ0ifX1P9EAeLTiibh5DvqvocuQVtGx","OUR LAST VIDEO",185],
  ["ugc","pawbright-batch-479-aiugc","1tGxo5HRwrBHI64HCUxJEnMSj2xNS3EL9","GRANDMA'S DISCOVERY",160],
- ["ugc","pawbright-batch-450-aiugc","1zvmYz0lMWugqlQ3mGn65wzML7WP4T961","THE PINEAPPLE FARMER",120],
+ ["ugc","pawbright-batch-450-aiugc","1zvmYz0lMWugqlQ3mGn65wzML7WP4T961","THE PINEAPPLE FARMER",131],
  ["ugc","pawbright-batch-384-aiugc","1LajtuNpn51yacLl433i5gNeuDP-3mv9h","THE BAD BREATH CLUE",103],
  ["ugc","pawbright-batch-370-aiugc","1NnXTLWbLGhUx2uxtvHLpv1aQp_52PACX","A GROOMER'S WARNING",114],
  ["ugc","pawbright-batch-350-aiugc","1jNVJLij1ZrNYdPR-n0RT4De8rcxRvubA","THE COSTA RICA FARMER",124],
