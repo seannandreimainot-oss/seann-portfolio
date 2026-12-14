@@ -34,6 +34,7 @@ const projectEntries=[
  ["animated","pawbright-batch-518-animated","1NqFbJK5aAngpZI54ckdA816JYBnIU53z","RUNNING ON EMPTY",112],
  ["animated","pawbright-batch-208-animated","13U9iREcBnF3Se2pBSDYMmFhkG7CY-ZCa","WORMS KEEP COMING BACK",126],
  ["animated","rovina-animated","1-ItoFfCcHxBudHJQJszjbNt98Kz6K1HN","THE MORNING FOAM",141],
+ ["animated","pawbright-batch-148-witch","1Nbikae4AxhLhikX0NL_qFCmmpv24DJOH","THE WITCH'S BREW",178],
  ["song","pawbright-batch-988-song","18bsrztFY4TJ58tQ5lmuXSJaR1AgI0M4C","SICK DAWG",218],
  ["song","pawbright-batch-824-song","1A-SYVBjechP0PJczpd0IEK7uWV3IKTm3","PAW-LICKING BLUES",127],
  ["song","pawbright-batch-737-song","1C9yRhjtmqBb-t869QNDJpjIsbmiqd09u","BEST IN SHOW",217],
@@ -62,7 +63,8 @@ const projectEntries=[
  ["mixed","pawbright-batch-148-mix","11kwhlGmMyATyiaG0cLBKrTl0aHA5FqGv","THE RABBI'S REMEDY",168],
  ["vsl","pawbright-batch-211-vsl","1wTg_wGwV8RXOYfY-CCdQz3EcCgPwXnfG","WHAT DEWORMERS MISS",142],
  ["vsl","pawbright-batch-136-vsl","1kESFBG-QCR1R4anw3MvvHcPAw3J2DQhL","THE 9-YEAR-OLD DOG",217],
- ["vsl","pawbright-batch-133-vsl","1Z_iiSc0Nq8IF8pSTOjY2BebpUTOAu_0Z","THE 70-POUND PITBULL",226]
+ ["vsl","pawbright-batch-133-vsl","1Z_iiSc0Nq8IF8pSTOjY2BebpUTOAu_0Z","THE 70-POUND PITBULL",226],
+ ["vsl","pawbright-batch-149-pineapple","1uWRUEQ-G9R2aeocqv_qNokSjg18MxPQ-","WHY NOT JUST PINEAPPLE?",83]
 ];
 const projects=projectEntries.filter(([, , driveId])=>driveId).map(([category,slug,driveId,title,seconds])=>({...collections[category],category,driveId,title,short:title,isShort:true,format:`9:16 · ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`,thumbnail:`assets/thumbs/${slug}.jpg`,driveUrl:`https://drive.google.com/file/d/${driveId}/view`}));
 document.querySelector('#stat-ads').textContent=projects.length;document.querySelector('#stat-formats').textContent=new Set(projects.map(p=>p.category)).size;
