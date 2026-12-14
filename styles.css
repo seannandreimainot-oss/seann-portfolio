@@ -177,12 +177,9 @@ html[data-theme=dark] .tool-logo.flow-logo{filter:none;mix-blend-mode:normal}
   .hero .portrait-art,.hero-visual{display:block;height:clamp(440px,40vw,580px);min-height:0;max-height:none;aspect-ratio:auto;border-radius:28px}
   .hero .portrait-art>img{object-position:62% top}
 }
-@media(max-width:820px){
-  .hero .portrait-art{width:100%;justify-self:stretch;height:auto;aspect-ratio:4/3.4;border-radius:20px}
-  .hero-copy>.actions{grid-row:6}
-  .hero-stats{grid-row:7;margin-top:10px;gap:32px}
-  .hero-stats dd{font-size:34px}
-}
+/* Phones keep the original hero: photo with name card and contact chips over it, buttons below. */
+@media(min-width:821px){.hero .contact-intro{display:none}}
+@media(max-width:820px){.hero-stats{display:none}}
 
 .work{background:#121310;color:#f6f4ea;padding:clamp(22px,3vw,40px);border-radius:28px}
 html[data-theme=dark] .work{background:#0c0d0a;box-shadow:inset 0 0 0 1px var(--border)}
@@ -218,6 +215,5 @@ html[data-theme=dark] .work{background:#0c0d0a;box-shadow:inset 0 0 0 1px var(--
 .tool-logo{height:112px}
 .project-card .card-circle,.project-card:has(.craft-thumbnail) .card-circle{left:auto;top:auto;right:16px;bottom:18px;translate:none;width:46px;height:46px;font-size:14px}
 .project-card:has(.craft-thumbnail) .card-title{padding-right:52px}
-@media(max-width:820px){.hero .portrait-art{aspect-ratio:16/11}.hero .portrait-art>img{object-position:60% 12%}}
 /* The scrolled header's backdrop spans 100vw, which includes the scrollbar on Windows; clip it. */
 body{overflow-x:clip}
