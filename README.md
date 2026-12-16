@@ -22,7 +22,7 @@ motion.js
 README.md
 assets/
   seann-camera-portrait.jpg
-  tools-stack.png
+  tools-stack.webp
   google-flow-logo.png
   thumbs/
 ```

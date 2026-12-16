@@ -90,8 +90,8 @@ function openProject(){
     frame.referrerPolicy='strict-origin-when-cross-origin';
     player.append(frame);
     document.querySelector('#dialog-description').before(player);
-    // Drive's player adds side bars when embedded small: render it at 540x960 and scale it to the frame.
-    player.fit=()=>{if(player.clientWidth)player.style.setProperty('--player-scale',player.clientWidth/(p.isShort?540:960));};
+    // Drive's player crops the video when embedded very small: render it at 360x640 (big enough to frame correctly, small enough that its controls stay tappable) and scale it to the frame.
+    player.fit=()=>{if(player.clientWidth)player.style.setProperty('--player-scale',player.clientWidth/(p.isShort?360:960));};
     new ResizeObserver(player.fit).observe(player);
   }else if(p.video){
     const video=document.createElement('video');video.src=p.video;video.controls=true;video.playsInline=true;video.preload='metadata';video.className='project-video';document.querySelector('#dialog-description').before(video);
