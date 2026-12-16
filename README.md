@@ -14,6 +14,9 @@ Keep this structure at the repository root:
 
 ```text
 index.html
+404.html
+robots.txt
+sitemap.xml
 styles.css
 script.js
 motion.css
@@ -23,7 +26,8 @@ README.md
 assets/
   seann-camera-portrait.jpg
   tools-stack.webp
-  google-flow-logo.png
+  google-flow-logo.webp
+  previews/
   thumbs/
 ```
 
@@ -41,6 +45,8 @@ No installation or build command is required. All website asset paths are relati
 - `script.js`: videos in `projectEntries` (category, thumbnail slug, Google Drive file ID, title, length), categories, process content, and tools.
 - `styles.css`: colors, layout, responsive sizing, and animation.
 - `motion.css` / `motion.js`: click ripples and bursts, cursor follower, magnetic buttons, scroll reveals, tilt, theme wipe, and the sticky header. Delete both files (and their two tags in `index.html`) to turn the motion layer off.
-- `assets/`: portrait and tool images; `assets/thumbs/` holds one JPG thumbnail per video, named by its slug.
+- `assets/`: portrait and tool images; `assets/thumbs/` holds one WebP thumbnail per video and `assets/previews/` one silent 4-second MP4 of its opening hook (360×640), both named by its slug.
 
-Videos play from Google Drive, so no video files go in this repository. Each Drive file (or its folder) must be shared as **Anyone with the link can view**; the file ID is the part of its link between `/d/` and `/view`. The Drive player and Google Fonts require an internet connection.
+Each ad also has its own link, `#ad/<title-in-lowercase-with-dashes>` (for example `#ad/police-dog-secret`), which opens it straight away. The **Copy link** button in the video pop-up copies it.
+
+Full videos play from Google Drive; only the short silent previews live in this repository. Each Drive file (or its folder) must be shared as **Anyone with the link can view**; the file ID is the part of its link between `/d/` and `/view`. The Drive player and Google Fonts require an internet connection.

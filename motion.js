@@ -264,7 +264,7 @@
     d.style.transformOrigin = `${ox}px ${oy}px`;
     d.animate([{ opacity: 0, transform: 'scale(.6)', filter: 'blur(6px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }],
       { duration: 520, easing: SPRING });
-    d.querySelectorAll('.eyebrow,h2,.video-player,p,.dialog-actions').forEach((el, n) =>
+    d.querySelectorAll('.eyebrow,h2,.video-player,.dialog-pager,p,.dialog-actions').forEach((el, n) =>
       el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
         { duration: 450, delay: 120 + n * 60, easing: EASE, fill: 'backwards' }));
     origin = null;
