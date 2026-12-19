@@ -66,7 +66,7 @@ const projectEntries=[
  ["vsl","pawbright-batch-133-vsl","1Z_iiSc0Nq8IF8pSTOjY2BebpUTOAu_0Z","THE 70-POUND PITBULL",226],
  ["vsl","pawbright-batch-149-pineapple","1uWRUEQ-G9R2aeocqv_qNokSjg18MxPQ-","WHY NOT JUST PINEAPPLE?",83]
 ];
-const projects=projectEntries.filter(([, , driveId])=>driveId).map(([category,slug,driveId,title,seconds])=>({...collections[category],category,driveId,title,short:title,isShort:true,format:`9:16 · ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`,thumbnail:`assets/thumbs/${slug}.webp`,preview:`assets/previews/${slug}.mp4`,id:title.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),driveUrl:`https://drive.google.com/file/d/${driveId}/view`}));
+const projects=projectEntries.filter(([, , driveId])=>driveId).map(([category,slug,driveId,title,seconds])=>({...collections[category],category,driveId,title,short:title,isShort:true,format:`9:16 · ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`,thumbnail:`assets/thumbs/${slug}.webp`,preview:`assets/previews/${slug}.mp4`,id:title.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}));
 document.querySelector('#stat-ads').textContent=projects.length;document.querySelector('#stat-formats').textContent=new Set(projects.map(p=>p.category)).size;
 let activeFilter='ugc',current=0,displayedFilter=null,cards=[],pointerStart=null,swiped=false,galleryVisible=false;
 const filtered=()=>projects.filter(p=>p.category===activeFilter),stage=document.querySelector('#cards'),dialog=document.querySelector('#project-dialog'),closeDialog=()=>window.motionCloseDialog?motionCloseDialog(dialog):dialog.close();
@@ -84,10 +84,7 @@ function openProject(){
   document.querySelector('#dialog-description').textContent=p.description;
   clearProjectMedia();
   dialog.dataset.orientation=p.isShort?'portrait':'landscape';
-  const sourceLink=document.querySelector('#video-link');
-  sourceLink.hidden=!p.driveId;
   if(p.driveId){
-    sourceLink.href=p.driveUrl;
     const frame=document.createElement('iframe'),player=document.createElement('div');
     player.className=`video-player ${p.isShort?'portrait':'landscape'}`;
     frame.src=`https://drive.google.com/file/d/${p.driveId}/preview`;
@@ -95,7 +92,10 @@ function openProject(){
     frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
     frame.allowFullscreen=true;
     frame.referrerPolicy='strict-origin-when-cross-origin';
-    player.append(frame);
+    // No allow-popups: Drive's own "open in new window" icon can't leave the site, even in fullscreen. The badge covers that icon.
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
+    const badge=document.createElement('span');badge.className='player-badge';badge.setAttribute('aria-hidden','true');
+    player.append(frame,badge);
     document.querySelector('.dialog-pager').before(player);
     // Drive's player crops the video when embedded very small: render it at 360x640 (big enough to frame correctly, small enough that its controls stay tappable) and scale it to the frame.
     player.fit=()=>{if(player.clientWidth)player.style.setProperty('--player-scale',player.clientWidth/(p.isShort?360:960));};
