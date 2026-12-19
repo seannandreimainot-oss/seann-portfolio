@@ -230,6 +230,6 @@ html[data-theme=dark] .tools-row{background:transparent;isolation:auto;border:1p
 #dialog-count{min-width:56px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--secondary)}
 .copy-link{background:none;border:0;padding:10px 2px;font:600 13px/1 'DM Sans',sans-serif;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
 .copy-link:hover{text-decoration-thickness:2px}
-/* Covers the Drive player's open-in-Drive icon (top right) and takes its clicks. */
-.player-badge{position:absolute;top:0;right:0;width:56px;height:56px;transform-origin:100% 0;transform:scale(var(--player-scale,1));z-index:1}
-.player-badge:after{content:'';position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:9px;background:#171811 url('assets/favicon.svg') center/cover no-repeat}
+/* Covers the Drive player's open-in-Drive icon and takes its clicks. At the player's 360px base size that icon is a 40px square, 16px from the right and 12px from the top; the badge overlaps every side so its rounded corners hide the square ones. */
+.player-badge{position:absolute;top:0;right:0;width:64px;height:64px;transform-origin:100% 0;transform:scale(var(--player-scale,1));z-index:1}
+.player-badge:after{content:'';position:absolute;top:9px;right:9px;width:50px;height:50px;border-radius:10px;background:#ffcb05 url('assets/favicon.svg') center/cover no-repeat}
