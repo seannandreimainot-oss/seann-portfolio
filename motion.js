@@ -139,7 +139,7 @@
   const portrait = document.querySelector('.portrait-art');
   if (portrait) { portrait.classList.add('glare'); tilt(portrait, 8, portrait.querySelector('img')); }
   const board = document.querySelector('.process-board');
-  if (board) { board.classList.add('glare'); tilt(board, 7); }
+  if (board) { tilt(board, 2); }
   document.querySelector('#cards')?.addEventListener('pointermove', e => {
     const card = e.target.closest('.project-card.current');
     if (!card) return;
@@ -210,8 +210,6 @@
     [...list.children].forEach((li, n) => li.animate(
       [{ opacity: 0, translate: '-18px 0' }, { opacity: 1, translate: '0 0' }],
       { duration: 450, delay: 120 + n * 70, easing: EASE, fill: 'backwards' }));
-    const mark = document.querySelector('#step-number');
-    mark?.animate([{ rotate: '-90deg', scale: '.4' }, { rotate: '0deg', scale: '1' }], { duration: 600, easing: SPRING });
   }).observe(list, { childList: true });
 
   /* ---------- 8. Sticky header, scroll progress, back-to-top ---------- */
