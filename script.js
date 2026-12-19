@@ -11,6 +11,8 @@ const collections={
  vsl:{label:'VSL',style:5,description:'Video sales letters: longer persuasive ads that walk the viewer from problem to offer.'}
 };
 const projectEntries=[
+ ["ugc","pawbright-batch-350-aiugc","1jNVJLij1ZrNYdPR-n0RT4De8rcxRvubA","THE COSTA RICA FARMER",124],
+ ["ugc","pawbright-batch-149-mix","1ieJGhFh3BjDtHILABe3JeTzV477h-yoP","THE VET'S HONEST TAKE",96],
  ["ugc","pawbright-batch-621-aiugc","1AMlvL9ZgctPg94DUTBboP1sFBGl1qF_8","POLICE DOG SECRET",152],
  ["ugc","pawbright-batch-607-aiugc","1hn0NW77tN3uv_PMF36H82tihCVLlP3DZ","PINEAPPLE PIZZA",133],
  ["ugc","pawbright-batch-519-aiugc","1641iX72lHBnHty2Fj3jdzoZoApIIqtds","MY BABY",137],
@@ -19,7 +21,6 @@ const projectEntries=[
  ["ugc","pawbright-batch-450-aiugc","1zvmYz0lMWugqlQ3mGn65wzML7WP4T961","THE PINEAPPLE FARMER",131],
  ["ugc","pawbright-batch-384-aiugc","1LajtuNpn51yacLl433i5gNeuDP-3mv9h","THE BAD BREATH CLUE",103],
  ["ugc","pawbright-batch-370-aiugc","1NnXTLWbLGhUx2uxtvHLpv1aQp_52PACX","A GROOMER'S WARNING",114],
- ["ugc","pawbright-batch-350-aiugc","1jNVJLij1ZrNYdPR-n0RT4De8rcxRvubA","THE COSTA RICA FARMER",124],
  ["ugc","pawbright-batch-233-aiugc","1sfqJqUDYPgck65kUZIje7WOT71dMD8fS","THE SHEDDING WARNING",120],
  ["ugc","pawbright-batch-155-aiugc","1YdyYm5lcUT91B95lu6rOUZjxbZvRphPs","NOT JUST OLD AGE",147],
  ["ugc","pawbright-batch-139-aiugc","17rB9qUBJUgJYcjG2CByO7SElXkxIQx1I","WHY DOGS DIE YOUNG",162],
@@ -59,7 +60,6 @@ const projectEntries=[
  ["mixed","pawbright-batch-921-mixed","1HCA4Y71-YkheAm7FASViS32aXxYfpGLZ","STREET RESCUE",252],
  ["mixed","pawbright-batch-385-mix","1yOFyYaG84ybxqTotXrJFlGJs-Fo-c0xo","THE WORST DAY",103],
  ["mixed","pawbright-batch-369-mix","14IH9wz9Hai2glm7hUjdFd-IzeRou3DVB","INSIDE THE GUT",117],
- ["mixed","pawbright-batch-149-mix","1ieJGhFh3BjDtHILABe3JeTzV477h-yoP","THE VET'S HONEST TAKE",96],
  ["mixed","pawbright-batch-148-mix","11kwhlGmMyATyiaG0cLBKrTl0aHA5FqGv","THE RABBI'S REMEDY",168],
  ["vsl","pawbright-batch-211-vsl","1wTg_wGwV8RXOYfY-CCdQz3EcCgPwXnfG","WHAT DEWORMERS MISS",142],
  ["vsl","pawbright-batch-136-vsl","1kESFBG-QCR1R4anw3MvvHcPAw3J2DQhL","THE 9-YEAR-OLD DOG",217],
